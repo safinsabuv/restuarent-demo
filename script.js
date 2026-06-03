@@ -144,4 +144,52 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuGrid = document.getElementById("menu-grid");
     revealObserver.observe(menuGrid);
 
+    // ==========================================================================
+    // 5. INTERACTIVE LEAFLET MAP INITIALIZATION (INDIRANAGAR, BENGALURU)
+    // ==========================================================================
+    const initMap = () => {
+        const mapContainer = document.getElementById("map");
+        if (!mapContainer) return;
+
+        // Position: Indiranagar, Bengaluru
+        const lat = 12.97189;
+        const lon = 77.64115;
+        const zoomLevel = 16;
+
+        // Initialize map
+        const map = L.map('map', {
+            scrollWheelZoom: false, // Disable scroll zoom for better user scrolling experience
+            dragging: !L.Browser.mobile, // Disable drag on mobile to prevent blocking page scroll
+            tap: !L.Browser.mobile
+        }).setView([lat, lon], zoomLevel);
+
+        // Warm, light map tile layer matching the restaurant style (CartoDB Positron)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+
+        // Custom Marker
+        const marker = L.marker([lat, lon]).addTo(map);
+
+        // Custom Popup Content
+        const popupContent = `
+            <div>
+                <h4>The Pizza Yard</h4>
+                <p>Plot 482, 100 Feet Rd, Indiranagar, Bengaluru</p>
+                <p style="margin-top: 4px !important;"><strong>Call:</strong> +91 80 4920 1234</p>
+            </div>
+        `;
+        marker.bindPopup(popupContent).openPopup();
+        
+        // Ensure map is properly resized if container size changes
+        setTimeout(() => {
+            map.invalidateSize();
+        }, 500);
+    };
+
+    // Run map initialization
+    initMap();
+
 });

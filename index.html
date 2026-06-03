@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Fornace</title>
-    <meta name="description" content="Savor the finest artisanal, wood-fired Italian pizzas hand-crafted from heritage recipes at La Fornace. Experience authentic culinary artistry.">
+    <title>The Pizza Yard | Artisanal Indian Fusion Pizzas</title>
+    <meta name="description" content="Discover The Pizza Yard - Indiranagar's premium pizzeria serving artisanal stone-baked pizzas with a bold Indian twist. Taste the perfect fusion.">
+    <!-- Favicon: Pizza Slice SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2L3 22h26L16 2zm1 6.5l4 6.5h-8l4-6.5zM7.5 19l4.5-7 4.5 7h-9zM20 19l2.5-4 2.5 4h-5z' fill='%23d47a22'/><circle cx='16' cy='14' r='1.5' fill='%238d0008'/><circle cx='12' cy='18' r='1.5' fill='%238d0008'/><circle cx='20' cy='18' r='1.5' fill='%238d0008'/><circle cx='16' cy='9' r='1' fill='%238d0008'/><path d='M2.5 23.5h27v2h-27v-2z' fill='%23d47a22'/></svg>">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..1000;1,9..40,300..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <!-- Material Icons for crisp modern UI iconography -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <!-- Leaflet CSS for Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <!-- Custom Style Sheet -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -19,8 +23,8 @@
     <header class="navbar" id="main-navbar">
         <div class="container navbar-container">
             <a href="#home" class="brand-logo" id="nav-brand-logo">
-                <span class="brand-title-serif">La Fornace</span>
-                <span class="brand-subtitle-sans">Pizzeria</span>
+                <span class="brand-title-serif">The Pizza Yard</span>
+                <span class="brand-subtitle-sans">Pizzeria & Yard</span>
             </a>
             
             <!-- Desktop Navigation -->
@@ -33,7 +37,7 @@
             </nav>
 
             <div class="nav-actions">
-                <a href="tel:+15557897499" class="btn btn-primary btn-nav-cta" id="nav-call-to-order">
+                <a href="tel:+918049201234" class="btn btn-primary btn-nav-cta" id="nav-call-to-order">
                     <span class="material-symbols-outlined">call</span>
                     <span>Call to Order</span>
                 </a>
@@ -54,8 +58,8 @@
         <div class="drawer-content">
             <div class="drawer-header">
                 <div class="brand-logo">
-                    <span class="brand-title-serif text-primary">La Fornace</span>
-                    <span class="brand-subtitle-sans text-secondary">Pizzeria</span>
+                    <span class="brand-title-serif text-primary">The Pizza Yard</span>
+                    <span class="brand-subtitle-sans text-secondary">Pizzeria & Yard</span>
                 </div>
                 <button class="drawer-close" id="mobile-menu-close" aria-label="Close Mobile Menu">
                     <span class="material-symbols-outlined">close</span>
@@ -69,11 +73,11 @@
                 <a href="#location" class="drawer-link" id="drawer-link-location">Location</a>
             </nav>
             <div class="drawer-footer">
-                <a href="tel:+15557897499" class="btn btn-primary btn-block" id="drawer-call-cta">
+                <a href="tel:+918049201234" class="btn btn-primary btn-block" id="drawer-call-cta">
                     <span class="material-symbols-outlined">call</span>
                     <span>Call to Order</span>
                 </a>
-                <p class="drawer-hours-summary">Open Daily from 11:00 AM - 10:00 PM</p>
+                <p class="drawer-hours-summary">Open Daily from 11:00 AM - 11:00 PM</p>
             </div>
         </div>
     </div>
@@ -83,12 +87,12 @@
         <!-- Hero Section -->
         <section class="hero-section" id="home">
             <div class="hero-bg-container">
-                <img src="assets/margherita_pizza.jpeg" alt=" Margherita pizza with fresh ingredients" class="hero-bg-img">
+                <img src="assets/tandoori_chicken_pizza.png" alt="Delicious tandoori chicken tikka pizza" class="hero-bg-img">
                 <div class="hero-overlay"></div>
             </div>
             <div class="container hero-container scroll-reveal">
-                <h1 class="hero-title animate-fade-in">La Fornace</h1>
-                <p class="hero-subtitle italic-serif animate-fade-in-delayed">Authentic Flavors, Artisanal Passion</p>
+                <h1 class="hero-title animate-fade-in">The Pizza Yard</h1>
+                <p class="hero-subtitle italic-serif animate-fade-in-delayed">Indian Spiced Pizzas, Stone-Baked Perfection</p>
                 <div class="hero-cta-group animate-fade-in-delayed-more">
                     <a href="#menu" class="btn btn-lg btn-primary" id="hero-btn-menu">See Our Menu</a>
                     <a href="#about" class="btn btn-lg btn-secondary-outline" id="hero-btn-about">Our Story</a>
@@ -111,39 +115,39 @@
                 </div>
                 
                 <div class="featured-grid">
-                    <!-- Pepperoni Feast Card -->
+                    <!-- Tandoori Chicken Tikka Card -->
                     <article class="featured-card scroll-reveal">
                         <div class="card-img-container">
-                            <img src="assets/pepperoni_pizza.png" alt="Pepperoni Feast Pizza" class="card-img">
-                            <span class="card-price">$25</span>
+                            <img src="assets/tandoori_chicken_pizza.png" alt="Tandoori Chicken Tikka Pizza" class="card-img">
+                            <span class="card-price">₹450</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">Pepperoni Feast</h3>
-                            <p class="card-description">Crispy pepperoni layered over premium mozzarella and our signature house-made marinara sauce.</p>
+                            <h3 class="card-title">Tandoori Chicken Tikka</h3>
+                            <p class="card-description">Clay-oven roasted chicken tikka chunks, red onions, bell peppers, fresh coriander, and mint chutney drizzle.</p>
                         </div>
                     </article>
 
-                    <!-- Classic Margherita Card -->
+                    <!-- Paneer Tikka Masala Card -->
                     <article class="featured-card scroll-reveal">
                         <div class="card-img-container">
-                            <img src="assets/margherita_pizza.png" alt="Classic Margherita Pizza" class="card-img">
-                            <span class="card-price">$22</span>
+                            <img src="assets/paneer_tikka_pizza.png" alt="Paneer Tikka Masala Pizza" class="card-img">
+                            <span class="card-price">₹420</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">The Classic Margherita</h3>
-                            <p class="card-description">Fresh buffalo mozzarella, hand-picked basil leaves, and vine-ripened tomatoes on our artisanal crust.</p>
+                            <h3 class="card-title">Paneer Tikka Masala</h3>
+                            <p class="card-description">Grilled marinated paneer cubes, roasted bell peppers, sliced onions, and our signature rich makhani sauce.</p>
                         </div>
                     </article>
 
-                    <!-- The Garden Special Card -->
+                    <!-- Spicy Keema Yard Card -->
                     <article class="featured-card scroll-reveal">
                         <div class="card-img-container">
-                            <img src="assets/floating_pizza.jpg" alt="Garden Special Veggie Pizza" class="card-img">
-                            <span class="card-price">$24</span>
+                            <img src="assets/spicy_keema_pizza.png" alt="Spicy Keema Yard Pizza" class="card-img">
+                            <span class="card-price">₹480</span>
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">The Garden Special</h3>
-                            <p class="card-description">A vibrant medley of seasonal vegetables including olives, tomatoes, and mushrooms for a light, fresh bite.</p>
+                            <h3 class="card-title">Spicy Keema Yard</h3>
+                            <p class="card-description">Slow-cooked spiced minced mutton, green chillies, red onion rings, fresh coriander, and aromatic curry leaf oil.</p>
                         </div>
                     </article>
                 </div>
@@ -154,35 +158,35 @@
         <section class="section section-alt py-section-desktop py-section-mobile" id="about">
             <div class="container about-container">
                 <div class="about-img-wrapper scroll-reveal">
-                    <img src="assets/chef_kitchen.jpg" alt="Chef preparing food with copper pans in authentic wood-fired kitchen" class="about-img shadow-xl">
+                    <img src="assets/chef_kitchen.jpg" alt="Chef preparing food in authentic wood-fired tandoor style kitchen" class="about-img shadow-xl">
                     <div class="about-accent-badge">
                         <span class="material-symbols-outlined text-4xl">local_pizza</span>
                         <div class="badge-text">
                             <strong>48 Hours</strong>
-                            <span>Dough Fermentation</span>
+                            <span>Slow Fermented Dough</span>
                         </div>
                     </div>
                 </div>
                 <div class="about-content scroll-reveal">
                     <span class="section-tagline">Heritage & Craft</span>
-                    <h2 class="section-title text-left">The Art of Italian Pizza</h2>
+                    <h2 class="section-title text-left">The Art of Indian Pizza Fusion</h2>
                     <div class="divider-accent text-left"></div>
                     
                     <p class="paragraph-lead">
-                        Born from a generations-old family recipe, La Fornace is more than just a restaurant; it's a tribute to the soul of Naples. Every morning, our dough is hand-kneaded using premium '00' flour and left to proof for 48 hours, ensuring a crust that is both airy and crisp.
+                        Born from a passion for bold flavors and street-style heritage, The Pizza Yard brings you the ultimate Indian pizza fusion. Every morning, our dough is hand-kneaded using premium grains and left to proof for 48 hours, ensuring a crust that is both airy and crisp.
                     </p>
                     <p class="paragraph-body">
-                        We source our ingredients with uncompromising integrity—from San Marzano tomatoes grown in volcanic soil to mozzarella di bufala delivered fresh. Our wood-fired oven, imported directly from Italy, burns at 900 degrees, locking in flavors that only traditional craftsmanship can provide.
+                        We source our ingredients with absolute integrity—from local farm-fresh paneer and tandoori-roasted chicken to our signature house-made makhani and spicy chettinad sauces. Baked to perfection in our high-heat stone ovens, we lock in smoky, charred flavors that pay tribute to both Naples and Old Delhi.
                     </p>
                     
                     <div class="about-features">
                         <div class="feature-item">
                             <span class="material-symbols-outlined feature-icon">check_circle</span>
-                            <span class="feature-label">Authentic Wood-Fired Tradition</span>
+                            <span class="feature-label">Tandoori Stone-Baked Fusion</span>
                         </div>
                         <div class="feature-item">
                             <span class="material-symbols-outlined feature-icon">check_circle</span>
-                            <span class="feature-label">Imported Ingredients & '00' Flour</span>
+                            <span class="feature-label">House-Made Spices & Fresh Paneer</span>
                         </div>
                     </div>
                 </div>
@@ -218,51 +222,51 @@
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Crispy Chicken Pizza</h4>
+                                        <h4 class="menu-item-name">Tandoori Chicken Tikka</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$25</span>
+                                        <span class="menu-item-price">₹450</span>
                                     </div>
-                                    <p class="menu-item-desc">Savory chicken, red onions, and bell peppers.</p>
+                                    <p class="menu-item-desc">Spiced tandoori chicken chunks, red onions, bell peppers, fresh coriander.</p>
                                 </div>
                             </li>
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Meat Lover Pizza</h4>
+                                        <h4 class="menu-item-name">Paneer Tikka Masala</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$25</span>
+                                        <span class="menu-item-price">₹420</span>
                                     </div>
-                                    <p class="menu-item-desc">Bacon, sausage, pepperoni, and ground beef.</p>
+                                    <p class="menu-item-desc">Marinated grilled paneer, onions, capsicum, rich makhani sauce.</p>
                                 </div>
                             </li>
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Hawaiian Style Pizza</h4>
+                                        <h4 class="menu-item-name">Spicy Keema Yard</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$24</span>
+                                        <span class="menu-item-price">₹480</span>
                                     </div>
-                                    <p class="menu-item-desc">Classic ham and pineapple with a twist.</p>
+                                    <p class="menu-item-desc">Spiced minced mutton, green chillies, red onions, curry leaf oil.</p>
                                 </div>
                             </li>
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Tuna Delight Pizza</h4>
+                                        <h4 class="menu-item-name">Butter Chicken Supreme</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$27</span>
+                                        <span class="menu-item-price">₹460</span>
                                     </div>
-                                    <p class="menu-item-desc">Fresh tuna, olives, and capers.</p>
+                                    <p class="menu-item-desc">Shredded butter chicken, creamy tomato sauce, fenugreek leaves.</p>
                                 </div>
                             </li>
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Veggies Deluxe Pizza</h4>
+                                        <h4 class="menu-item-name">Chilli Cheese & Corn</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$28</span>
+                                        <span class="menu-item-price">₹380</span>
                                     </div>
-                                    <p class="menu-item-desc">Artichokes, spinach, mushrooms, and tomatoes.</p>
+                                    <p class="menu-item-desc">Sweet corn, green chillies, red paprika, mozzarella, chat spice.</p>
                                 </div>
                             </li>
                         </ul>
@@ -278,31 +282,31 @@
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Coca-Cola</h4>
+                                        <h4 class="menu-item-name">Mango Lassi</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$5</span>
+                                        <span class="menu-item-price">₹120</span>
                                     </div>
-                                    <p class="menu-item-desc">Chilled classic soda bottle.</p>
+                                    <p class="menu-item-desc">Creamy yogurt beverage flavored with sweet mango and cardamom.</p>
                                 </div>
                             </li>
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Sprite</h4>
+                                        <h4 class="menu-item-name">Nimbu Masala Soda</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$6</span>
+                                        <span class="menu-item-price">₹90</span>
                                     </div>
-                                    <p class="menu-item-desc">Refreshing lemon-lime carbonated beverage.</p>
+                                    <p class="menu-item-desc">Tangy fresh lime soda with black salt, cumin, and fresh mint.</p>
                                 </div>
                             </li>
                             <li class="menu-item-row group">
                                 <div class="menu-item-content">
                                     <div class="menu-item-header">
-                                        <h4 class="menu-item-name">Orange Juice</h4>
+                                        <h4 class="menu-item-name">Masala Chai (Iced)</h4>
                                         <span class="menu-item-dots"></span>
-                                        <span class="menu-item-price">$7</span>
+                                        <span class="menu-item-price">₹80</span>
                                     </div>
-                                    <p class="menu-item-desc">Freshly squeezed organic orange juice.</p>
+                                    <p class="menu-item-desc">Chilled spiced tea brewed with fresh ginger and cardamom.</p>
                                 </div>
                             </li>
                         </ul>
@@ -326,26 +330,26 @@
             <div class="container">
                 <div class="section-header scroll-reveal">
                     <span class="section-tagline">Visual Journey</span>
-                    <h2 class="section-title">Inside La Fornace</h2>
+                    <h2 class="section-title">Inside The Pizza Yard</h2>
                     <div class="divider-accent"></div>
                 </div>
                 
                 <!-- Responsive Grid Layout (Replacing Duplicates) -->
                 <div class="gallery-grid">
                     <div class="gallery-item item-large scroll-reveal">
-                        <img src="assets/chef_kitchen.jpg" alt="La Fornace authentic wood-fired kitchen scene" class="gallery-img">
+                        <img src="assets/chef_kitchen.jpg" alt="The Pizza Yard authentic wood-fired kitchen scene" class="gallery-img">
                         <div class="gallery-hover-overlay">
                             <span class="material-symbols-outlined">zoom_in</span>
                             <h4>The Heart of the Kitchen</h4>
-                            <p>Hand-crafted wood-fired preparation</p>
+                            <p>Hand-crafted clay-oven fusion preparation</p>
                         </div>
                     </div>
                     <div class="gallery-item item-small scroll-reveal">
-                        <img src="assets/dining_interior.jpg" alt="Cozy and elegant dining room at La Fornace" class="gallery-img">
+                        <img src="assets/dining_interior.jpg" alt="Cozy and elegant dining room at The Pizza Yard" class="gallery-img">
                         <div class="gallery-hover-overlay">
                             <span class="material-symbols-outlined">zoom_in</span>
                             <h4>Our Dining Ambiance</h4>
-                            <p>Warm Italian rustic atmosphere</p>
+                            <p>Warm rustic atmosphere with modern yard vibes</p>
                         </div>
                     </div>
                     <div class="gallery-item item-small scroll-reveal">
@@ -354,7 +358,7 @@
                         <div class="gallery-hover-overlay">
                             <span class="material-symbols-outlined">zoom_in</span>
                             <h4>Ready for Delivery</h4>
-                            <p>Freshly baked pizza straight out of the oven</p>
+                            <p>Freshly baked pizza straight out of the stone oven</p>
                         </div>
                     </div>
                 </div>
@@ -370,18 +374,18 @@
                 <div class="testimonials-grid">
                     <blockquote class="testimonial-card scroll-reveal">
                         <span class="material-symbols-outlined quote-icon">format_quote</span>
-                        <p class="quote-text">"The best crust in the city! You can really taste the wood-fired difference."</p>
-                        <cite class="quote-author">— James R.</cite>
+                        <p class="quote-text">"The Tandoori Chicken Tikka pizza has the most amazing smoky crust in the city!"</p>
+                        <cite class="quote-author">— Aarav M.</cite>
                     </blockquote>
                     <blockquote class="testimonial-card scroll-reveal">
                         <span class="material-symbols-outlined quote-icon">format_quote</span>
-                        <p class="quote-text">"Truly authentic Italian vibes. Reminds me exactly of my trip to Naples."</p>
-                        <cite class="quote-author">— Sarah L.</cite>
+                        <p class="quote-text">"Perfect fusion of Naples style crust and Indian flavors. The Paneer Tikka Masala is to die for."</p>
+                        <cite class="quote-author">— Priya S.</cite>
                     </blockquote>
                     <blockquote class="testimonial-card scroll-reveal">
                         <span class="material-symbols-outlined quote-icon">format_quote</span>
-                        <p class="quote-text">"The Garden Special is surprisingly flavorful. Incredible fresh ingredients."</p>
-                        <cite class="quote-author">— Michael K.</cite>
+                        <p class="quote-text">"The Nimbu Masala Soda with the Spicy Keema pizza is the absolute best combination."</p>
+                        <cite class="quote-author">— Kabir D.</cite>
                     </blockquote>
                 </div>
             </div>
@@ -400,14 +404,14 @@
                             <span class="material-symbols-outlined detail-icon">location_on</span>
                             <div class="detail-text">
                                 <h4>Address</h4>
-                                <p>123 Artisanal Way, Gourmet Quarter, IT 45012</p>
+                                <p>Plot 482, 100 Feet Rd, Indiranagar, Bengaluru, KA 560038</p>
                             </div>
                         </div>
                         <div class="detail-row">
                             <span class="material-symbols-outlined detail-icon">call</span>
                             <div class="detail-text">
                                 <h4>Phone</h4>
-                                <p><a href="tel:+15557897499" class="location-link">+1 (555) 789-PIZZA</a></p>
+                                <p><a href="tel:+918049201234" class="location-link">+91 80 4920 1234</a></p>
                             </div>
                         </div>
                     </div>
@@ -416,23 +420,19 @@
                         <h3 class="hours-title">Hours</h3>
                         <div class="hours-row">
                             <span>Monday - Thursday</span>
-                            <strong>11:00 AM - 10:00 PM</strong>
+                            <strong>11:00 AM - 11:00 PM</strong>
                         </div>
                         <div class="hours-row">
                             <span>Friday - Sunday</span>
-                            <strong>11:00 AM - 11:00 PM</strong>
+                            <strong>11:00 AM - 12:00 AM (Midnight)</strong>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Visual Map Area -->
-                <div class="map-wrapper scroll-reveal">
-                    <div class="map-overlay">
-                        <span class="material-symbols-outlined map-icon">map</span>
-                        <h3>Find Us On The Map</h3>
-                        <p>123 Artisanal Way, Gourmet Quarter</p>
-                    </div>
-                    <img src="assets/dining_interior.jpg" alt="Ambiance of the neighborhood around La Fornace" class="map-img-placeholder">
+                <!-- Visual Map Area (Leaflet Interactive Map) -->
+                <div class="map-wrapper scroll-reveal" id="map-wrapper">
+                    <!-- Leaflet map container -->
+                    <div id="map" style="width: 100%; height: 100%;"></div>
                 </div>
             </div>
         </section>
@@ -442,8 +442,8 @@
     <footer class="footer">
         <div class="container footer-container">
             <a href="#home" class="brand-logo footer-logo" id="footer-brand-logo">
-                <span class="brand-title-serif">La Fornace</span>
-                <span class="brand-subtitle-sans">Pizzeria</span>
+                <span class="brand-title-serif">The Pizza Yard</span>
+                <span class="brand-subtitle-sans">Pizzeria & Yard</span>
             </a>
             
             <nav class="footer-nav" aria-label="Footer links navigation">
@@ -466,11 +466,13 @@
             <div class="footer-divider"></div>
             
             <p class="footer-copyright">
-                &copy; 2026 La Fornace. Authentic Flavors, Artisanal Passion. All rights reserved.
+                &copy; 2026 The Pizza Yard. Indian Spiced Pizzas, Stone-Baked Perfection. All rights reserved.
             </p>
         </div>
     </footer>
 
+    <!-- Leaflet JS Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <!-- Custom Script -->
     <script src="script.js"></script>
 </body>
